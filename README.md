@@ -1,54 +1,47 @@
-# Facundo Pérez — Portfolio profesional
+# Portfolio V3 — Facundo Pérez
 
-Sitio personal: **https://faku-20.github.io/**
+Migración inicial a Astro 5 + TypeScript + CSS personalizado. Sitio estático para GitHub Pages, sin React, backend ni base de datos.
 
-Portfolio estático de infraestructura IT, redes y desarrollo de sistemas, publicado con GitHub Pages.
+## Inicio local
 
-## Secciones
+Requiere Node.js 22.12 o superior, npm y Python 3 (solo para la validación de enlaces).
 
-- [Inicio](https://faku-20.github.io/) — presentación y cuatro proyectos.
-- [Proyectos](https://faku-20.github.io/proyectos.html) — Ltecobike, Homelab, S.I.G.T.O. y Proyecto STEAM.
-- [Homelab](https://faku-20.github.io/homelab.html) — Proxmox, Linux, contenedores, redes y diagnóstico.
-- [Sobre mí](https://faku-20.github.io/sobre-mi.html) — perfil, estudios, conocimientos y experiencia.
-- [Contacto](https://faku-20.github.io/formulario.html) — correo y formulario.
-
-## Tecnología del sitio
-
-HTML semántico, CSS responsive y JavaScript sin dependencias de compilación. No requiere backend propio. Los videos se sirven como MP4 y las imágenes utilizadas en la portada están optimizadas a WebP.
-
-## Desarrollar y validar localmente
-
-```bash
-python3 -m http.server 8000
-# Abrir http://localhost:8000
+```sh
+npm install
+npm run dev
 ```
 
-Ejecutar la comprobación de archivos, enlaces internos, anclas, metadatos e imágenes:
+Abrir la URL local que informe Astro (normalmente http://localhost:4321). Para verificar antes de publicar:
 
-```bash
-python3 scripts/validate_portfolio.py
+```sh
+npm test
+npm run preview
 ```
 
-El workflow [Validar portfolio](.github/workflows/validate-portfolio.yml) ejecuta esa comprobación al actualizar `main` o abrir un pull request. **La validación es estática**: no sustituye pruebas visuales en navegadores ni una comprobación real del formulario o del contenido audiovisual.
+No se incluye lockfile porque el entorno de preparación no tuvo acceso al registro npm. Generar y versionar `package-lock.json` con `npm install` en la primera ejecución; después cambiar CI de `npm install` a `npm ci`.
 
-## Material del portfolio
+## Alcance y procedencia
 
-- Ltecobike: la documentación pública y el repositorio de código genérico no deben interpretarse como un volcado fiel de producción.
-- S.I.G.T.O.: trabajo académico de equipo; el repositorio principal permanece privado. La página diferencia la participación personal del alcance del producto.
-- Proyecto STEAM: se separan explícitamente el ESP32 físico, el simulador Node.js y la integración hidráulica pendiente.
-- Homelab: las fotografías generadas son conceptuales. Para documentar instalaciones reales se deben usar capturas propias anonimizadas.
+Base: referencia `origin/main` (`3c9773b`) incluida en el ZIP entregado, posterior a su HEAD local (`ef571bc`). Se preservan los 12 documentos HTML (las rutas se generan con `build.format: 'file'`), sus imágenes, videos, CV, SEO y contenidos técnicos. El listado y el inicio usan los componentes y datos tipados de `src/components` y `src/data`; los casos técnicos conservan su markup y CSS específicos migrados a plantillas Astro. Se prioriza evidencia real, incluida la captura de Proxmox. Se actualiza la disponibilidad laboral y el fin de clases sin afirmar titulación expedida.
 
-## Reglas editoriales y seguridad
+- `src/layouts/Base.astro`: layout, navegación, metadatos y footer comunes.
+- `src/pages/`: rutas y casos técnicos.
+- `src/styles/global.css`: diseño V3; `legacy.css`: estilos de casos anteriores, conservados para evitar pérdidas.
+- `src/scripts/site.ts`: menú accesible, tira de tecnologías pausables y envío progresivo de formulario.
+- `public/`: recursos públicos y archivos originales.
 
-- No publicar direcciones IP privadas, credenciales, tokens, contraseñas ni datos de clientes.
-- No presentar simulaciones como ejecuciones reales, ni avances pendientes como funcionalidades verificadas.
-- Distinguir los proyectos de equipo de las contribuciones individuales.
-- Comprobar los videos y el PDF del CV antes de sustituirlos.
-- Evitar subir archivos multimedia de gran tamaño al repositorio si existe una opción de hospedaje apropiada.
+## Publicación (no automática)
 
-## Próximas mejoras dependientes de evidencia
+1. Crear una rama independiente `feature/portfolio-v3` en el repositorio existente, respaldando `main`.
+2. Integrar estos archivos en la rama y eliminar los HTML, JS y CSS antiguos de la raíz solo después de revisar el diff. Eliminar el workflow de validación V2 si apunta a archivos retirados. No borrar `.git`.
+3. Ejecutar `npm test`, revisar el sitio local en móvil y escritorio, confirmar enlaces y CV.
+4. Revisar el endpoint existente de Formspree y confirmar recepción de un envío real.
+5. Tras aprobar la rama y fusionarla, configurar Settings → Pages → Source → GitHub Actions y ejecutar manualmente el workflow Portfolio V3 desde `main`. No se ejecuta despliegue automático en push ni PR.
 
-- Capturas anonimizadas del homelab real.
-- Video abreviado de S.I.G.T.O. con interacción real verificada y su versión completa mejorada.
-- Confirmación visual del despliegue en distintos navegadores y tamaños de pantalla.
-- Comparación del PDF de CV publicado con la última versión aprobada.
+## Pendientes de aprobación y validación
+
+- No se ejecutó `astro check` ni `astro build`: npm no pudo resolver el registro en el entorno de preparación. No hay certificación de render visual ni del despliegue.
+- No se envió un mensaje real a Formspree. Un HTTP 2xx confirma aceptación del servicio, no entrega a la bandeja.
+- Revisar qué PDF de CV corresponde a la versión vigente (se conserva el enlace de la base original).
+- Traducción inglesa, modo claro, casos nuevos (S.I.G.T.O. 2.0, eGuita y ERP white-label) y limpieza completa de CSS heredado quedan fuera de esta primera iteración. No se presentan funcionalidades no documentadas como terminadas.
+- Se mantienen las dependencias externas de fuente e iconos originales; se puede valorar alojarlas localmente.

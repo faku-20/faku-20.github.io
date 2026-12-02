@@ -1,0 +1,28 @@
+---
+interface Props {
+  context: string;
+  contribution: string;
+  stack: string;
+  evidence: string;
+}
+const { context, contribution, stack, evidence } = Astro.props;
+---
+
+<section class="case-facts" aria-label="Resumen del caso técnico">
+  <div>
+    <span>Contexto</span>
+    <p>{context}</p>
+  </div>
+  <div>
+    <span>Mi aporte</span>
+    <p>{contribution}</p>
+  </div>
+  <div>
+    <span>Tecnologías</span>
+    <p>{stack}</p>
+  </div>
+  <div>
+    <span>Evidencia</span>
+    <p>{evidence}</p>
+  </div>
+</section>

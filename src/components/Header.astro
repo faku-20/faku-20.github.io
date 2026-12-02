@@ -1,0 +1,50 @@
+---
+import { profile, navigation } from "../data/profile";
+interface Props {
+  page: string;
+}
+const { page } = Astro.props;
+---
+
+<header class="v3-header">
+  <div class="v3-nav-inner">
+    <a href="/" class="v3-brand" aria-label="Facundo Pérez, inicio">
+      <span class="v3-mark" aria-hidden="true">
+        FP<span>.</span>
+      </span>
+      <span>
+        {profile.name}
+        <small>Portfolio técnico</small>
+      </span>
+    </a>
+    <button
+      type="button"
+      class="v3-menu"
+      id="menuToggle"
+      aria-expanded="false"
+      aria-controls="siteNav"
+      aria-label="Abrir menú"
+    >
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav id="siteNav" class="v3-nav" aria-label="Navegación principal">
+      {navigation.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            {
+              current: item.pages.some((p) => p === page),
+              "nav-contact": item.href === "/formulario.html",
+            },
+          ]}
+          aria-current={item.pages[0] === page ? "page" : undefined}
+        >
+          {item.label}
+          {item.href === "/formulario.html" && (
+            <span aria-hidden="true">↗</span>
+          )}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

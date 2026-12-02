@@ -1,0 +1,96 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/case-studies.css";
+import "../styles/global.css";
+interface Props {
+  title: string;
+  description: string;
+  page: string;
+  image?: string;
+  home?: boolean;
+  schema?: Record<string, unknown>;
+}
+const {
+  title,
+  description,
+  page,
+  image = "/imagenes/facundo-homelab-portfolio.webp",
+  home = false,
+  schema,
+} = Astro.props;
+const canonical = new URL(page === "index" ? "/" : `/${page}.html`, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Facundo Pérez" />
+    <meta name="theme-color" content="#080f0e" />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_UY" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    {home && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Facundo Pérez",
+          url: "https://faku-20.github.io/",
+          sameAs: [
+            "https://github.com/faku-20",
+            "https://www.linkedin.com/in/facundo-p%C3%A9rez-a61498253/",
+          ],
+          knowsAbout: ["Linux", "Proxmox VE", "Docker", "Redes", "MariaDB"],
+        })}
+      />
+    )}
+    {schema && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema)}
+      />
+    )}
+  </head>
+  <body class:list={[{ "home-v3": home }]}>
+    <a class="skip-link" href="#main-content">
+      Saltar al contenido
+    </a>
+    <Header page={page} />
+    <main id="main-content" class="container">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import TechStrip from "../components/TechStrip.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+const skills = [
+  {
+    title: "Infraestructura y sistemas",
+    icon: "server",
+    text: "Linux, virtualización, contenedores y administración de servicios.",
+    link: "/homelab.html",
+  },
+  {
+    title: "Redes y diagnóstico",
+    icon: "network-wired",
+    text: "Servicios DNS, conectividad, acceso remoto y resolución de problemas.",
+    link: "/homelab.html",
+  },
+  {
+    title: "Desarrollo y datos",
+    icon: "code",
+    text: "Sistemas de gestión, backend, SQL, Git y documentación técnica.",
+    link: "/conocimientos.html",
+  },
+];
+---
+
+<Base
+  title="Facundo Pérez | Infraestructura IT, Redes y Software"
+  description="Portfolio profesional de Facundo Pérez en Montevideo. Infraestructura IT, redes, virtualización y desarrollo de sistemas con proyectos documentados."
+  page="index"
+  home
+  image="/imagenes/facundo-profile-balanced.webp"
+>
+  <Hero />
+  <TechStrip />
+  <section class="v3-section" id="proyectos" aria-labelledby="projects-title">
+    <div class="v3-section-head">
+      <div>
+        <span class="v3-eyebrow">02 · Evidencia práctica</span>
+        <h2 id="projects-title">
+          Proyectos destacados<span>.</span>
+        </h2>
+        <p>Problemas reales, decisiones técnicas y resultados documentados.</p>
+      </div>
+      <a class="v3-text-link" href="/proyectos.html">
+        Todos los proyectos ↗
+      </a>
+    </div>
+    <div class="v3-project-grid">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+  <section class="v3-section" id="habilidades" aria-labelledby="skills-title">
+    <div class="v3-section-head">
+      <div>
+        <span class="v3-eyebrow">03 · Habilidades</span>
+        <h2 id="skills-title">
+          De la aplicación al servidor<span>.</span>
+        </h2>
+        <p>
+          Un perfil que combina desarrollo, operación y resolución de problemas.
+        </p>
+      </div>
+      <a class="v3-text-link" href="/conocimientos.html">
+        Ver conocimientos ↗
+      </a>
+    </div>
+    <div class="v3-skills">
+      {skills.map((s) => (
+        <article>
+          <i class={`fa-solid fa-${s.icon}`} aria-hidden="true"></i>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <a href={s.link} class="v3-text-link">
+            Ver evidencia ↗
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="v3-section" aria-labelledby="about-title">
+    <div class="v3-section-head">
+      <div>
+        <span class="v3-eyebrow">04 · Trayectoria</span>
+        <h2 id="about-title">
+          Formación y experiencia<span>.</span>
+        </h2>
+      </div>
+      <a class="v3-text-link" href="/sobre-mi.html">
+        Más sobre mí ↗
+      </a>
+    </div>
+    <div class="v3-career">
+      <article>
+        <span>2026 · ISBO</span>
+        <h3>Redes y Software</h3>
+        <p>
+          Formación técnica en redes, sistemas operativos, desarrollo y
+          administración de infraestructura. Actualmente cursando, en receso
+          entre semestres.
+        </p>
+        <a href="/estudios.html" class="v3-text-link">
+          Ver formación ↗
+        </a>
+      </article>
+      <article>
+        <span>Experiencia aplicada</span>
+        <h3>Desarrollo y operación de sistemas</h3>
+        <p>
+          Proyectos comerciales y académicos, laboratorio de infraestructura y
+          experiencia de coordinación en entornos laborales.
+        </p>
+        <a href="/estudios.html#experiencia" class="v3-text-link">
+          Ver experiencia ↗
+        </a>
+      </article>
+    </div>
+  </section>
+  <section class="v3-cta" aria-labelledby="contact-title">
+    <div>
+      <span class="v3-eyebrow">05 · Disponibilidad</span>
+      <h2 id="contact-title">
+        ¿Buscás un perfil junior?<span>.</span>
+      </h2>
+      <p>
+        Estoy en Montevideo y disponible para oportunidades en infraestructura
+        IT, soporte, redes y desarrollo.
+      </p>
+    </div>
+    <a class="v3-btn primary" href="/formulario.html">
+      Contactarme <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Página no encontrada | Facundo Pérez"
+  description="La página que buscás no está disponible. Volvé al portfolio de Facundo Pérez."
+  page="404"
+  image="/imagenes/facundo-profile-balanced.webp"
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <span class="v3-eyebrow">ERROR 404</span>
+    <p class="not-found-code" aria-hidden="true">
+      404
+    </p>
+    <h1 id="not-found-title">
+      Esta ruta no existe<span>.</span>
+    </h1>
+    <p>
+      Es posible que el enlace haya cambiado o que la página ya no esté
+      disponible. Podés volver al inicio o explorar los proyectos técnicos.
+    </p>
+    <div class="v3-actions">
+      <a class="v3-btn primary" href="/">
+        Ir al inicio <span aria-hidden="true">↗</span>
+      </a>
+      <a class="v3-btn secondary" href="/proyectos.html">
+        Ver proyectos <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</Base>
