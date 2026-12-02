@@ -1,0 +1,329 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseFacts from "../components/CaseFacts.astro";
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: "Homelab de infraestructura y redes",
+  description:
+    "Laboratorio personal de virtualización, Linux, contenedores, DNS y diagnóstico técnico.",
+  url: "https://faku-20.github.io/homelab.html",
+  image:
+    "https://faku-20.github.io/imagenes/homelab/homelab-portada-portfolio.webp",
+  creator: { "@type": "Person", name: "Facundo Pérez" },
+};
+---
+
+<Base
+  title={"Homelab y administración de infraestructura | Facundo Pérez"}
+  description={
+    "Homelab de Facundo Pérez: Proxmox, Rocky Linux, Docker, pfSense, DNS y diagnóstico técnico."
+  }
+  page="homelab"
+  image={"/imagenes/homelab/homelab-portada-portfolio.webp"}
+  schema={projectSchema}
+>
+  <section class="page-hero page-hero--evidence">
+    <div class="page-hero-text">
+      <span class="kicker">Infraestructura · Redes · Linux</span>
+      <h1>Homelab: aprender operando servicios reales.</h1>
+      <p>
+        Mi laboratorio personal para practicar virtualización, administración de
+        sistemas, redes y diagnóstico técnico. Es un entorno de aprendizaje; no
+        lo presento como infraestructura de una empresa.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#evidencias">
+          <i aria-hidden="true" class="fa-solid fa-images"></i> Ver capturas
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/faku-20/faku-20/blob/main/evidencias/homelab.md"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <i aria-hidden="true" class="fa-brands fa-github"></i> Documentación
+        </a>
+      </div>
+    </div>
+    <figure class="page-hero-evidence">
+      <img
+        src="/imagenes/homelab/homelab-proxmox-datacenter.webp"
+        alt="Captura real del estado de un datacenter Proxmox VE en el homelab"
+        width="665"
+        height="473"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>Captura real · Proxmox VE</figcaption>
+    </figure>
+  </section>
+  <CaseFacts
+    context="Laboratorio personal de aprendizaje para virtualización, servicios Linux, redes y diagnóstico."
+    contribution="Administración del entorno, pruebas controladas y documentación de servicios e incidencias."
+    stack="Proxmox VE, Rocky Linux, Docker, pfSense, AdGuard Home y Tailscale."
+    evidence="Cinco capturas reales, recortadas para proteger información privada."
+  />
+  <section class="section">
+    <div class="section-heading">
+      <span class="kicker">Servicios</span>
+      <h2>Qué utilizo en mi laboratorio</h2>
+      <p>Componentes que configuro y administro en equipos personales.</p>
+    </div>
+    <div class="evidence-grid">
+      <article class="proof-card">
+        <i aria-hidden="true" class="fa-solid fa-cubes-stacked"></i>
+        <h3>Proxmox VE</h3>
+        <p>
+          Host de virtualización para máquinas virtuales y contenedores LXC.
+        </p>
+      </article>
+      <article class="proof-card">
+        <i aria-hidden="true" class="fa-brands fa-linux"></i>
+        <h3>Rocky Linux + Docker</h3>
+        <p>
+          Servicios Linux y aplicaciones contenerizadas con supervisión de
+          estados y registros.
+        </p>
+      </article>
+      <article class="proof-card">
+        <i aria-hidden="true" class="fa-solid fa-shield-halved"></i>
+        <h3>pfSense (laboratorio)</h3>
+        <p>
+          Máquina virtual destinada a prácticas de firewall y conectividad; no
+          es el router principal de mi casa.
+        </p>
+      </article>
+      <article class="proof-card">
+        <i aria-hidden="true" class="fa-solid fa-network-wired"></i>
+        <h3>DNS y acceso remoto</h3>
+        <p>
+          AdGuard Home y Tailscale para experimentar con resolución de nombres y
+          acceso privado.
+        </p>
+      </article>
+      <article class="proof-card">
+        <i aria-hidden="true" class="fa-solid fa-film"></i>
+        <h3>Jellyfin</h3>
+        <p>Servicio multimedia instalado como contenedor LXC.</p>
+      </article>
+      <article class="proof-card">
+        <i aria-hidden="true" class="fa-solid fa-screwdriver-wrench"></i>
+        <h3>Diagnóstico</h3>
+        <p>
+          Comprobaciones de red, DNS, contenedores, registros y estado de
+          servicios.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="arquitectura">
+    <div class="section-heading">
+      <span class="kicker">Arquitectura conceptual</span>
+      <h2>Cómo se relacionan los componentes</h2>
+      <p>
+        Diagrama simplificado: no contiene direcciones IP, puertos ni rutas de
+        administración reales.
+      </p>
+    </div>
+    <div class="architecture-box">
+      <div class="arch-node arch-node-main">
+        <span>Red doméstica / laboratorio</span>
+      </div>
+      <div class="arch-flow">↓</div>
+      <div class="arch-node">
+        <span>Proxmox VE</span>
+        <small>Host de virtualización</small>
+      </div>
+      <div class="arch-flow">↓</div>
+      <div class="arch-branches">
+        <div class="arch-node">
+          <span>VM · Rocky Linux</span>
+          <small>Docker y servicios</small>
+        </div>
+        <div class="arch-node">
+          <span>VM · pfSense</span>
+          <small>Pruebas de firewall</small>
+        </div>
+        <div class="arch-node">
+          <span>LXC · Jellyfin</span>
+          <small>Servicio multimedia</small>
+        </div>
+      </div>
+      <p class="arch-note">
+        AdGuard Home proporciona DNS en la red; Tailscale permite acceso remoto
+        autorizado a equipos configurados.
+      </p>
+    </div>
+  </section>
+  <section class="section homelab-evidence" id="evidencias">
+    <div class="section-heading">
+      <span class="kicker">Evidencia técnica · Octubre 2026</span>
+      <h2>Capturas reales de mi laboratorio</h2>
+      <p>
+        Interfaces y diagnósticos tomados de mi homelab, con recortes para no
+        publicar direcciones IP, consultas DNS, actividad personal ni rutas
+        internas. Las capturas reflejan un momento concreto, no métricas
+        actuales.
+      </p>
+    </div>
+    <div class="homelab-evidence-grid">
+      <figure class="homelab-evidence-card">
+        <img
+          alt="Resumen de estado de un nodo Proxmox VE y consumo de CPU, memoria y almacenamiento."
+          decoding="async"
+          height="473"
+          loading="lazy"
+          src="/imagenes/homelab/homelab-proxmox-datacenter.webp"
+          width="665"
+        />
+        <figcaption>
+          <span class="homelab-evidence-label">Virtualización</span>
+          <h3>Estado del datacenter</h3>
+          <p>
+            Supervisión del host de Proxmox y recursos asignados a máquinas
+            virtuales y contenedores.
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="homelab-evidence-card">
+        <img
+          alt="Gráficas históricas de uso de CPU, carga y memoria de un host Proxmox VE."
+          decoding="async"
+          height="665"
+          loading="lazy"
+          src="/imagenes/homelab/homelab-proxmox-metricas.webp"
+          width="664"
+        />
+        <figcaption>
+          <span class="homelab-evidence-label">Monitorización</span>
+          <h3>Métricas del host</h3>
+          <p>
+            Revisión de consumo, carga y capacidad para decidir dónde ejecutar
+            servicios.
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="homelab-evidence-card homelab-evidence-card-wide">
+        <img
+          alt="Salida de docker ps con estados e imágenes de contenedores, incluido un worker reiniciándose."
+          decoding="async"
+          height="159"
+          loading="lazy"
+          src="/imagenes/homelab/homelab-docker-procesos.webp"
+          width="766"
+        />
+        <figcaption>
+          <span class="homelab-evidence-label">Linux · Docker</span>
+          <h3>Inspección de procesos</h3>
+          <p>
+            Comprobación real de contenedores: la captura incluye un proceso en
+            reinicio que se estaba diagnosticando. Es evidencia de revisión
+            técnica, no de que todos los servicios estuvieran saludables.
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="homelab-evidence-card">
+        <img
+          alt="Panel administrativo de Jellyfin con versión del servidor y resumen de bibliotecas multimedia."
+          decoding="async"
+          height="323"
+          loading="lazy"
+          src="/imagenes/homelab/homelab-jellyfin-dashboard.webp"
+          width="777"
+        />
+        <figcaption>
+          <span class="homelab-evidence-label">Servicios · LXC</span>
+          <h3>Jellyfin</h3>
+          <p>
+            Panel administrativo de un servicio multimedia desplegado en un
+            contenedor LXC.
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="homelab-evidence-card">
+        <img
+          alt="Estadísticas de AdGuard Home con volumen de consultas DNS y solicitudes bloqueadas por filtros."
+          decoding="async"
+          height="692"
+          loading="lazy"
+          src="/imagenes/homelab/homelab-adguard-estadisticas.webp"
+          width="599"
+        />
+        <figcaption>
+          <span class="homelab-evidence-label">Redes · DNS</span>
+          <h3>AdGuard Home</h3>
+          <p>
+            Estadísticas de consultas DNS, bloqueos y tiempo de respuesta; se
+            excluyeron clientes y dominios concretos.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="evidence-note">
+      Capturas reales, recortadas por privacidad. El diagrama anterior sigue
+      siendo conceptual. No representan datos de producción de terceros ni una
+      auditoría de seguridad.
+    </p>
+  </section>
+  <section class="section">
+    <div class="section-heading">
+      <span class="kicker">Método de trabajo</span>
+      <h2>Cómo abordo problemas técnicos</h2>
+    </div>
+    <div class="evidence-grid">
+      <article class="proof-card">
+        <h3>1. Identificar</h3>
+        <p>Separar fallas de red, resolución DNS, aplicación y permisos.</p>
+      </article>
+      <article class="proof-card">
+        <h3>2. Inspeccionar</h3>
+        <p>
+          Consultar servicios, registros, rutas y configuración antes de
+          intervenir.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>3. Verificar</h3>
+        <p>
+          Hacer cambios controlados, comprobar el resultado y documentar
+          aprendizajes.
+        </p>
+      </article>
+    </div>
+    <p class="evidence-note">
+      Las imágenes de la galería son capturas reales del laboratorio editadas
+      únicamente mediante recortes para proteger la privacidad. La imagen de
+      portada es una composición conceptual, no una fotografía documental de las
+      instalaciones.
+    </p>
+    <div class="hero-actions">
+      <a
+        class="btn btn-primary"
+        href="https://github.com/faku-20/faku-20/blob/main/evidencias/homelab.md"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Leer ficha técnica
+      </a>
+    </div>
+  </section>
+  <section class="case-contact-cta">
+    <div>
+      <span class="v3-eyebrow">¿TRABAJAMOS JUNTOS?</span>
+      <h2>¿Buscás este tipo de perfil técnico?</h2>
+      <p>
+        Conversemos sobre infraestructura, soporte, redes o desarrollo de
+        sistemas.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/formulario.html">
+        Contactarme <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a class="btn btn-secondary" href="/proyectos.html">
+        <i class="fa-solid fa-arrow-left"></i> Volver a proyectos
+      </a>
+    </div>
+  </section>
+</Base>

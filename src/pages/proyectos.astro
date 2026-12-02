@@ -1,0 +1,64 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+---
+
+<Base
+  title="Proyectos | Facundo Pérez"
+  description="Casos técnicos de infraestructura, software, automatización y proyectos documentados."
+  page="proyectos"
+  image="/imagenes/index-proyectos.webp"
+>
+  <section class="page-hero">
+    <div>
+      <span class="v3-eyebrow">PORTFOLIO TÉCNICO</span>
+      <h1>
+        Proyectos destacados<span class="v3-period">.</span>
+      </h1>
+      <p>
+        Conocé el alcance, mi participación y las evidencias de cada trabajo.
+      </p>
+    </div>
+  </section>
+  <section class="v3-section">
+    <div class="v3-project-filters" aria-label="Filtrar proyectos">
+      <span>Filtrar por área:</span>
+      <div role="group" aria-label="Categorías de proyectos">
+        <button
+          class="is-active"
+          type="button"
+          data-project-filter="all"
+          aria-pressed="true"
+        >
+          Todos
+        </button>
+        <button
+          type="button"
+          data-project-filter="infraestructura"
+          aria-pressed="false"
+        >
+          Infraestructura
+        </button>
+        <button
+          type="button"
+          data-project-filter="software"
+          aria-pressed="false"
+        >
+          Software
+        </button>
+        <button type="button" data-project-filter="iot" aria-pressed="false">
+          IoT
+        </button>
+      </div>
+    </div>
+    <p class="v3-filter-status" id="project-filter-status" aria-live="polite">
+      Mostrando los {projects.length} proyectos.
+    </p>
+    <div class="v3-project-grid">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+</Base>

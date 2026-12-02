@@ -1,0 +1,25 @@
+---
+const tech = [
+  ["Linux", "fa-brands fa-linux"],
+  ["Proxmox", "fa-solid fa-server"],
+  ["Docker", "fa-brands fa-docker"],
+  ["Redes", "fa-solid fa-network-wired"],
+  ["PHP / SQL", "fa-solid fa-database"],
+];
+---
+
+<section class="v3-tech" aria-label="Tecnologías y conocimientos">
+  <div class="v3-tech-head">
+    <span class="v3-eyebrow">Herramientas con las que trabajo</span>
+  </div>
+  <div class="v3-tech-viewport">
+    <ul class="v3-tech-track">
+      {tech.map(([name, icon]) => (
+        <li>
+          <i class={icon} aria-hidden="true"></i>
+          {name}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

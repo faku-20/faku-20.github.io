@@ -1,0 +1,36 @@
+---
+import { profile } from "../data/profile";
+---
+
+<footer class="v3-footer">
+  <div class="v3-footer-inner">
+    <div>
+      <a class="v3-brand" href="/">
+        <span class="v3-mark" aria-hidden="true">
+          FP<span>.</span>
+        </span>
+        <span>
+          {profile.name}
+          <small>{profile.location}</small>
+        </span>
+      </a>
+      <p>Infraestructura IT · Redes · Software</p>
+    </div>
+    <div class="v3-footer-links">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn ↗
+      </a>
+      <a href={profile.cv} download>
+        CV (PDF)
+      </a>
+      <a href={"mailto:" + profile.email}>Correo electrónico</a>
+    </div>
+  </div>
+  <div class="v3-footer-bottom">
+    © {new Date().getFullYear()} {profile.name}{" "}
+    <span>Construido con Astro y TypeScript.</span>
+  </div>
+</footer>

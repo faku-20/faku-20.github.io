@@ -1,0 +1,183 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseFacts from "../components/CaseFacts.astro";
+const repository = "https://github.com/faku-20/Automotora-2.0";
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Automotora 2.0",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description:
+    "Aplicación académica de gestión de automotora con PHP, MySQLi, roles, simulación de financiación y controles de seguridad.",
+  codeRepository: repository,
+  author: { "@type": "Person", name: "Facundo Pérez" },
+};
+---
+
+<Base
+  title="Automotora 2.0 | Facundo Pérez"
+  description="Caso técnico de Automotora 2.0: gestión de vehículos, perfiles y simulación de financiación con PHP, MySQLi y JavaScript."
+  page="automotora"
+  image="/imagenes/corolla.webp"
+  schema={projectSchema}
+>
+  <section class="page-hero page-hero--evidence">
+    <div class="page-hero-text">
+      <span class="kicker">Proyecto académico · PHP y MySQLi</span>
+      <h1>Automotora 2.0</h1>
+      <p>
+        Aplicación web para administrar vehículos y perfiles de usuario, con un
+        catálogo para compradores y una simulación de financiación orientativa.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href={repository}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Ver repositorio
+        </a>
+        <a class="btn btn-secondary" href="#caso-tecnico">
+          Ver caso técnico
+        </a>
+      </div>
+    </div>
+    <figure class="page-hero-evidence">
+      <img
+        src="/imagenes/corolla.webp"
+        alt="Vehículo de demostración utilizado en la interfaz de Automotora 2.0"
+        width="1440"
+        height="1080"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>
+        Vehículo de demostración · El sistema usa datos de prueba
+      </figcaption>
+    </figure>
+  </section>
+
+  <CaseFacts
+    context="Proyecto académico de una automotora con funciones diferenciadas para administración y compradores."
+    contribution="Implementación full-stack del flujo de usuarios, vehículos, financiación y contacto de prueba."
+    stack="PHP 8.1, MySQLi, MariaDB/MySQL, HTML, CSS, JavaScript y PHPMailer."
+    evidence="Repositorio público, modelo entidad–relación, datos demo y documentación de rutas."
+  />
+
+  <section class="section" id="caso-tecnico">
+    <div class="section-heading">
+      <span class="kicker">Caso técnico</span>
+      <h2>Roles, operación y simulación</h2>
+      <p>
+        El proyecto separa las acciones de administración de los flujos
+        disponibles para una persona compradora.
+      </p>
+    </div>
+    <div class="evidence-grid">
+      <article class="proof-card">
+        <h3>Administración</h3>
+        <p>
+          Alta, edición y baja de vehículos, revisión de inventario y
+          configuración de la tasa mensual para préstamos.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>Comprador</h3>
+        <p>
+          Consulta de catálogo, elección de un vehículo y simulación con entrega
+          inicial, cuotas y método de pago.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>Contacto de prueba</h3>
+        <p>
+          Luego de una simulación se puede enviar una solicitud a un inbox de
+          Mailtrap; no contacta a un vendedor real.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="kicker">Decisiones técnicas</span>
+      <h2>Controles aplicados al flujo</h2>
+      <p>
+        La aplicación prioriza un acceso acotado a rutas, entradas validadas y
+        separación entre la parte pública y el código de servidor.
+      </p>
+    </div>
+    <div class="architecture-box automotora-architecture">
+      <div class="arch-node arch-node-main">
+        <span>public/index.php</span>
+        <small>Punto de entrada HTTP</small>
+      </div>
+      <div class="arch-flow">↓</div>
+      <div class="arch-branches">
+        <div class="arch-node">
+          <span>Rutas cerradas</span>
+          <small>GET y POST permitidos por lista</small>
+        </div>
+        <div class="arch-node">
+          <span>Sesiones y roles</span>
+          <small>Administrador o comprador</small>
+        </div>
+        <div class="arch-node">
+          <span>MySQLi</span>
+          <small>Consultas preparadas y datos validados</small>
+        </div>
+      </div>
+      <p class="arch-note">
+        Las escrituras aceptan POST, las contraseñas usan{" "}
+        <code>password_hash()</code> y <code>password_verify()</code>, y los
+        formularios incluyen tokens CSRF.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="next-step">
+      <div>
+        <span class="kicker">Código y documentación</span>
+        <h2>Repositorio público</h2>
+        <p>
+          Incluye requisitos de ejecución, esquema de base de datos, rutas
+          disponibles y una aclaración de los datos y servicios de prueba.
+        </p>
+      </div>
+      <a
+        class="btn btn-primary"
+        href={repository}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Abrir en GitHub{" "}
+        <i
+          class="fa-solid fa-arrow-up-right-from-square"
+          aria-hidden="true"
+        ></i>
+      </a>
+    </div>
+  </section>
+  <section class="case-contact-cta">
+    <div>
+      <span class="v3-eyebrow">Contacto</span>
+      <h2>¿Buscás este tipo de perfil técnico?</h2>
+      <p>
+        Conversemos sobre infraestructura, soporte, redes o desarrollo de
+        sistemas.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/formulario.html">
+        Contactarme <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a class="btn btn-secondary" href="/proyectos.html">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a
+        proyectos
+      </a>
+    </div>
+  </section>
+</Base>

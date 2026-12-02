@@ -1,0 +1,79 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section class="v3-hero" aria-labelledby="hero-title">
+  <div class="v3-hero-copy">
+    <span class="v3-eyebrow v3-hero-label">
+      <span class="v3-line"></span> Portfolio técnico · Montevideo
+    </span>
+    <h1 id="hero-title">
+      Facundo
+      <br />
+      <span>
+        Pérez<span class="v3-period">.</span>
+      </span>
+    </h1>
+    <h2>Sistemas y redes que puedo demostrar</h2>
+    <p>
+      Formación en Redes y Software aplicada en Linux, virtualización, servicios
+      de red y sistemas de gestión. Cada proyecto incluye mi aporte y evidencia
+      concreta.
+    </p>
+    <div class="v3-actions">
+      <a href="/formulario.html" class="v3-btn primary">
+        Contactarme <span aria-hidden="true">↗</span>
+      </a>
+      <a href="#proyectos" class="v3-btn secondary">
+        Ver proyectos <span aria-hidden="true">↘</span>
+      </a>
+    </div>
+    <div class="v3-socials">
+      <a
+        aria-label="GitHub"
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a
+        aria-label="LinkedIn"
+        href={profile.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+      </a>
+      <a aria-label="Contacto por correo" href={"mailto:" + profile.email}>
+        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+      </a>
+      <span>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>{" "}
+        {profile.location}
+      </span>
+      <span class="v3-availability-note">
+        <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Disponible para
+        oportunidades junior
+      </span>
+      <a class="v3-cv-link" href={profile.cv} download>
+        <i class="fa-solid fa-download" aria-hidden="true"></i> CV en PDF
+      </a>
+    </div>
+  </div>
+  <div class="v3-portrait-stage">
+    <div class="v3-portrait">
+      <img
+        src={profile.photo}
+        alt="Retrato de Facundo Pérez"
+        width="900"
+        height="1125"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <span class="v3-node-label top" aria-hidden="true">
+      MONTEVIDEO · UY
+    </span>
+  </div>
+</section>

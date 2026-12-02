@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title={"Facundo Pérez | Intereses"}
+  description={
+    "Intereses de Facundo Pérez en redes, administración de sistemas, programación y automatización."
+  }
+  page="intereses"
+  image={"/imagenes/index-intereses.webp"}
+>
+  <section class="page-hero">
+    <div class="page-hero-text">
+      <span class="kicker">Motivación e intereses</span>
+      <h1>Intereses y motivación</h1>
+      <p>
+        Lo que me gusta aprender y desarrollar dentro del mundo de la
+        informática.
+      </p>
+    </div>
+  </section>
+  <section class="content-grid interests-grid">
+    <article class="panel panel-wide interests-overview">
+      <div>
+        <span class="kicker">Intereses</span>
+        <h2>Tecnología, sistemas y mejora constante</h2>
+        <p>
+          Desde hace tiempo me interesa el mundo de la informática,
+          especialmente las redes, los servidores, las bases de datos y el
+          desarrollo de soluciones que sean útiles en la práctica.
+        </p>
+        <p>
+          También me interesa aprender herramientas nuevas, mejorar proyectos
+          existentes y llevar ideas simples a implementaciones más
+          profesionales.
+        </p>
+      </div>
+      <img
+        alt="Intereses tecnológicos"
+        decoding="async"
+        height="800"
+        loading="lazy"
+        src="/imagenes/intereses.webp"
+        width="1200"
+      />
+    </article>
+    <article class="panel interest-card">
+      <i class="fa-solid fa-network-wired panel-icon"></i>
+      <h3>Redes</h3>
+      <p>
+        Configuración, conectividad, segmentación y trabajo con entornos de
+        laboratorio.
+      </p>
+    </article>
+    <article class="panel interest-card">
+      <i class="fa-solid fa-database panel-icon"></i>
+      <h3>Bases de datos</h3>
+      <p>MariaDB / MySQL, conexión de aplicaciones y organización de datos.</p>
+    </article>
+    <article class="panel interest-card">
+      <i class="fa-solid fa-laptop-code panel-icon"></i>
+      <h3>Desarrollo</h3>
+      <p>
+        Construcción de aplicaciones web y mejora de interfaces para mostrar
+        proyectos.
+      </p>
+    </article>
+  </section>
+</Base>

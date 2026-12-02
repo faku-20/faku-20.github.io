@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title={"Facundo Pérez | Contacto"}
+  description={
+    "Contactá a Facundo Pérez por oportunidades en soporte técnico, infraestructura, redes y desarrollo."
+  }
+  page="formulario"
+  image={"/imagenes/facundo-homelab-portfolio.webp"}
+>
+  <section class="page-hero">
+    <div class="page-hero-text">
+      <span class="kicker">Contacto</span>
+      <h1>Conversemos sobre tecnología y oportunidades IT.</h1>
+      <p>
+        Mandame un mensaje por este formulario o escribime directo por email,
+        teléfono o LinkedIn.
+      </p>
+    </div>
+  </section>
+  <section class="contact-grid">
+    <article class="panel">
+      <span class="kicker">Contacto</span>
+      <h2>Mandame un mensaje</h2>
+      <p>
+        Contame brevemente tu consulta. Si preferís, podés escribirme
+        directamente por email o LinkedIn.
+      </p>
+      <form
+        action="https://formspree.io/f/mzdkkvrj"
+        class="contact-form"
+        id="contact-form"
+        method="POST"
+      >
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">No completar este campo</label>
+          <input
+            autocomplete="off"
+            id="website"
+            name="_gotcha"
+            tabindex="-1"
+            type="text"
+          />
+        </div>
+        <div class="field-group">
+          <label for="nombre">Nombre</label>
+          <input
+            autocomplete="name"
+            id="nombre"
+            maxlength="120"
+            name="nombre"
+            placeholder="Tu nombre"
+            required=""
+            type="text"
+          />
+        </div>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input
+            autocomplete="email"
+            id="email"
+            maxlength="254"
+            name="email"
+            placeholder="tuemail@gmail.com"
+            required=""
+            type="email"
+          />
+        </div>
+        <div class="field-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            maxlength="3000"
+            name="mensaje"
+            placeholder="Escribí tu mensaje..."
+            required=""
+            rows="6"
+          ></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <i class="fa-solid fa-paper-plane"></i> Enviar mensaje
+        </button>
+        <p class="form-note">
+          Este formulario se procesa mediante Formspree. Si no recibís
+          confirmación, podés usar el correo directo.
+        </p>
+        <p
+          aria-live="polite"
+          class="v3-form-status"
+          id="contact-status"
+          role="status"
+        ></p>
+      </form>
+    </article>
+    <article class="panel">
+      <h3>También me podés escribir directo</h3>
+      <p>
+        <a class="text-link" href="mailto:facuperezaddiego@gmail.com">
+          <i class="fa-solid fa-envelope"></i> facuperezaddiego@gmail.com
+        </a>
+      </p>
+      <p>
+        <a class="text-link" href="tel:+59892467494">
+          <i class="fa-solid fa-phone"></i> +598 92 467 494
+        </a>
+      </p>
+      <p>
+        <a
+          class="text-link"
+          href="https://github.com/faku-20"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+      </p>
+      <p>
+        <a
+          class="text-link"
+          href="https://www.linkedin.com/in/facundo-p%C3%A9rez-a61498253/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
+        </a>
+      </p>
+    </article>
+  </section>
+</Base>
