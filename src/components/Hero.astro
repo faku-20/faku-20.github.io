@@ -7,13 +7,18 @@ import { profile } from "../data/profile";
     <span class="v3-eyebrow v3-hero-label">
       <span class="v3-line"></span> Portfolio técnico · Montevideo
     </span>
-    <h1 id="hero-title">
-      Facundo
-      <br />
-      <span>
-        Pérez<span class="v3-period">.</span>
-      </span>
-    </h1>
+    <div class="v3-hero-title-row">
+      <h1 id="hero-title">
+        Facundo
+        <br />
+        <span>
+          Pérez<span class="v3-period">.</span>
+        </span>
+      </h1>
+      <div class="v3-mobile-portrait" aria-hidden="true">
+        <img src={profile.photo} alt="" width="900" height="1125" decoding="async" />
+      </div>
+    </div>
     <h2>Sistemas y redes que puedo demostrar</h2>
     <p>
       Formación en Redes y Software aplicada en Linux, virtualización, servicios
