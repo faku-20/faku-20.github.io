@@ -28,7 +28,7 @@ const { project: p } = Astro.props;
     ) : (
       <div class="v3-placeholder">
         <i class={`fa-solid fa-${p.icon}`} aria-hidden="true"></i>
-        <span>ESP32 · IoT</span>
+        <span>{p.category}</span>
       </div>
     )}
   </a>

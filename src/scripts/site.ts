@@ -47,7 +47,23 @@ if(projectFilters.length && projectCards.length){
   let shown=0;
   projectCards.forEach(card=>{const visible=filter==='all'||card.dataset.category===filter;card.hidden=!visible;if(visible)shown+=1;});
   projectFilters.forEach(button=>{const active=button.dataset.projectFilter===filter;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});
-  if(projectFilterStatus)projectFilterStatus.textContent=filter==='all'?`Mostrando los ${shown} proyectos.`:`Mostrando ${shown} proyecto${shown===1?'':'s'} de ${filter==='iot'?'IoT':filter}.`;
+  if(projectFilterStatus){const label=filter==='iot'?'IoT':filter==='web'?'desarrollo web':filter;projectFilterStatus.textContent=filter==='all'?`Mostrando los ${shown} proyectos.`:`Mostrando ${shown} proyecto${shown===1?'':'s'} de ${label}.`;}
  };
  projectFilters.forEach(button=>button.addEventListener('click',()=>updateProjects(button.dataset.projectFilter ?? 'all')));
 }
+
+document.querySelectorAll<HTMLElement>('[data-media-gallery]').forEach(gallery=>{
+ const dialog=gallery.querySelector<HTMLDialogElement>('[data-media-lightbox]');
+ const image=gallery.querySelector<HTMLImageElement>('[data-gallery-image]');
+ const title=gallery.querySelector<HTMLElement>('[data-gallery-title]');
+ const close=gallery.querySelector<HTMLButtonElement>('[data-gallery-close]');
+ let opener:HTMLButtonElement|undefined;
+ if(!dialog||!image||!title||!close)return;
+ const closeDialog=()=>dialog.close();
+ gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-open]').forEach(button=>button.addEventListener('click',()=>{
+  opener=button;image.src=button.dataset.gallerySrc ?? '';image.alt=button.dataset.galleryAlt ?? '';title.textContent=button.dataset.galleryTitle ?? '';dialog.showModal();close.focus();
+ }));
+ close.addEventListener('click',closeDialog);
+ dialog.addEventListener('click',event=>{if(event.target===dialog)closeDialog();});
+ dialog.addEventListener('close',()=>opener?.focus());
+});

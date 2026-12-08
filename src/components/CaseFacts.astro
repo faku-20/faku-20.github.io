@@ -3,9 +3,10 @@ interface Props {
   context: string;
   contribution: string;
   stack: string;
+  stackLabel?: string;
   evidence: string;
 }
-const { context, contribution, stack, evidence } = Astro.props;
+const { context, contribution, stack, stackLabel = "Tecnologías", evidence } = Astro.props;
 ---
 
 <section class="case-facts" aria-label="Resumen del caso técnico">
@@ -18,7 +19,7 @@ const { context, contribution, stack, evidence } = Astro.props;
     <p>{contribution}</p>
   </div>
   <div>
-    <span>Tecnologías</span>
+    <span>{stackLabel}</span>
     <p>{stack}</p>
   </div>
   <div>

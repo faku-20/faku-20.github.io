@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseFacts from "../components/CaseFacts.astro";
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Ltecobike · Sitio web público",
+  description: "Sitio comercial de Ltecobike para presentar modelos y recibir consultas directas.",
+  url: "https://ltecobike.uy/",
+  image: "https://faku-20.github.io/imagenes/ltecobike-web-cover.webp",
+  creator: { "@type": "Person", name: "Facundo Pérez" },
+};
+---
+
+<Base
+  title="Facundo Pérez | Ltecobike web pública"
+  description="Caso Ltecobike: desarrollo y mantenimiento de un sitio web comercial en producción para catálogo y consultas directas."
+  page="ltecobike-web"
+  image="/imagenes/ltecobike-web-cover.webp"
+  schema={projectSchema}
+>
+  <section class="page-hero">
+    <div class="page-hero-text">
+      <span class="kicker">Proyecto comercial · Sitio en producción</span>
+      <h1>Ltecobike: sitio web público</h1>
+      <p>
+        Web comercial para presentar bici-motos y scooters eléctricos, orientar
+        la consulta de cada persona y facilitar la coordinación de visitas.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://ltecobike.uy/" rel="noopener noreferrer" target="_blank">
+          Visitar ltecobike.uy <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a class="btn btn-secondary" href="/ltecobike.html">Ver sistema interno</a>
+      </div>
+    </div>
+  </section>
+  <CaseFacts
+    context="Sitio público de una empresa familiar de movilidad eléctrica en Montevideo."
+    contribution="Desarrollo y mantenimiento de la web comercial."
+    stack="Catálogo de modelos, consultas directas y coordinación de visitas."
+    stackLabel="Alcance"
+    evidence="Sitio publicado y accesible para consultas reales."
+  />
+  <section class="section" id="caso-tecnico">
+    <div class="section-heading">
+      <span class="kicker">Objetivo comercial</span>
+      <h2>Mostrar opciones y llevar la consulta al canal correcto</h2>
+      <p>
+        La web separa la experiencia pública del sistema interno: explica los
+        modelos disponibles y acompaña la consulta antes de una visita o compra.
+      </p>
+    </div>
+    <div class="evidence-grid">
+      <article class="proof-card">
+        <h3>Catálogo público</h3>
+        <p>
+          Fichas de bici-motos y scooters con información para conocer cada
+          alternativa antes de contactar al negocio.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>Consulta directa</h3>
+        <p>
+          Recorrido orientado a WhatsApp para resolver disponibilidad, colores,
+          formas de pago y coordinación de visitas.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>Presencia en producción</h3>
+        <p>
+          Sitio activo como parte de la operación comercial real de Ltecobike.
+        </p>
+      </article>
+    </div>
+    <div class="next-step">
+      <div>
+        <h3>Ver el proyecto en vivo</h3>
+        <p>La mejor evidencia de este trabajo es el sitio público actualmente publicado.</p>
+      </div>
+      <a class="btn btn-primary" href="https://ltecobike.uy/" rel="noopener noreferrer" target="_blank">
+        Abrir sitio público <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </section>
+  <section class="case-contact-cta">
+    <div>
+      <span class="v3-eyebrow">Contacto</span>
+      <h2>¿Buscás una web comercial clara y útil?</h2>
+      <p>Podemos conversar sobre presencia web, catálogos, consultas y herramientas internas.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/formulario.html">Contactarme <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn btn-secondary" href="/proyectos.html"><i aria-hidden="true" class="fa-solid fa-arrow-left"></i> Volver a proyectos</a>
+    </div>
+  </section>
+</Base>

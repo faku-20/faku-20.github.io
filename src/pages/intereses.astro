@@ -1,5 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
+import ImageGallery from "../components/ImageGallery.astro";
+
+const capkaImages = [
+  { src: "/imagenes/Impresion3D/busto-decorativo-claro.webp", alt: "Busto de Thanos impreso en 3D", title: "Busto de Thanos", width: 900, height: 1200 },
+  { src: "/imagenes/Impresion3D/figura-azul-pla.webp", alt: "Busto de Groot impreso en PLA azul", title: "Busto de Groot", width: 900, height: 1200 },
+  { src: "/imagenes/Impresion3D/secamate-capka3d-v1.webp", alt: "Seca Mate impreso en 3D", title: "Seca Mate", width: 1086, height: 1448 },
+  { src: "/imagenes/Impresion3D/soporte-celular-plegable-capka3d-v3.webp", alt: "Soporte plegable para celular impreso en 3D", title: "Soporte plegable para celular", width: 1086, height: 1448 },
+  { src: "/imagenes/Impresion3D/soporte-joystick-playstation-capka3d-v2.webp", alt: "Soporte para joystick PS4 o PS5 impreso en 3D", title: "Soporte para joystick PS4 o PS5", width: 1086, height: 1448 },
+] as const;
+
+const architectureImages = [
+  { src: "/imagenes/Impresion3D/arquitectura/imagen1.webp", alt: "Maqueta física de un edificio a escala", title: "Edificio a escala", width: 1448, height: 1086 },
+  { src: "/imagenes/Impresion3D/arquitectura/imagen2.webp", alt: "Maqueta arquitectónica física de un conjunto de edificios", title: "Conjunto arquitectónico", width: 1448, height: 1086 },
+  { src: "/imagenes/Impresion3D/arquitectura/imagen3.webp", alt: "Maqueta física urbana con edificios y espacios exteriores", title: "Maqueta urbana a escala", width: 1448, height: 1086 },
+] as const;
 ---
 
 <Base
@@ -66,5 +81,83 @@ import Base from "../layouts/Base.astro";
         proyectos.
       </p>
     </article>
+    <article class="panel interest-card">
+      <i class="fa-solid fa-cubes panel-icon"></i>
+      <h3>CAPKA3D · Impresión por encargo</h3>
+      <p>
+        Realizo impresiones 3D de modelos provistos para piezas personalizadas,
+        bustos, moldes y maquetas. No realizo diseño o modelado 3D.
+      </p>
+      <a class="text-link" href="#capka3d">
+        Ver piezas impresas
+      </a>
+    </article>
+  </section>
+  <section class="section capka3d-section" id="capka3d">
+    <div class="section-heading">
+      <span class="kicker">CAPKA3D · Impresión 3D por encargo</span>
+      <h2>Piezas impresas a partir de modelos provistos</h2>
+      <p>
+        Un interés personal que combino con producción de piezas bajo consulta.
+        No realizo diseño o modelado 3D: preparo e imprimo archivos provistos.
+      </p>
+    </div>
+    <figure class="capka3d-hero">
+      <img
+        src="/imagenes/Impresion3D/hero-capka3d-figuras.webp"
+        alt="Selección de figuras impresas en 3D por CAPKA3D"
+        width="1672"
+        height="941"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Selección de impresiones realizadas con CAPKA3D</figcaption>
+    </figure>
+    <div class="evidence-grid capka3d-facts">
+      <article class="proof-card">
+        <h3>Equipo actual</h3>
+        <p>Bambu Lab A1 para impresiones por encargo y piezas de uso cotidiano.</p>
+      </article>
+      <article class="proof-card">
+        <h3>Experiencia</h3>
+        <p>Comencé aproximadamente en 2020 con una Anet A8, luego utilicé una Anet ET4 y actualmente trabajo con la Bambu Lab A1.</p>
+      </article>
+      <article class="proof-card">
+        <h3>Tipos de piezas</h3>
+        <p>Bustos, moldes para tortas o galletas, soportes, piezas personalizadas y maquetas a partir de archivos provistos.</p>
+      </article>
+    </div>
+    <div class="section-heading capka3d-gallery-heading">
+      <span class="kicker">Piezas realizadas</span>
+      <h2>Galería de impresiones</h2>
+      <p>Seleccioná una imagen para verla ampliada.</p>
+    </div>
+    <ImageGallery id="capka3d-gallery" label="Galería de piezas CAPKA3D" images={capkaImages} />
+    <div class="next-step capka3d-contact">
+      <div>
+        <h3>¿Querés consultar una impresión?</h3>
+        <p>Contame qué necesitás e incluí el archivo o una referencia para evaluar si la pieza es viable para imprimir.</p>
+      </div>
+      <a class="btn btn-primary" href="/formulario.html">Consultar una impresión <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <section class="capka3d-architecture" id="capka3d-arquitectura" aria-labelledby="capka3d-architecture-title">
+      <div class="section-heading">
+        <span class="kicker">CAPKA3D · Arquitectura</span>
+        <h2 id="capka3d-architecture-title">Maquetas físicas para estudiantes de Arquitectura</h2>
+        <p>
+          Impresión de modelos provistos para representar edificios, conjuntos y elementos a escala.
+          La viabilidad de cada pieza depende del archivo, la escala y el nivel de detalle solicitado.
+        </p>
+      </div>
+      <ImageGallery id="capka3d-architecture-gallery" label="Galería de maquetas arquitectónicas" images={architectureImages} />
+      <div class="next-step capka3d-contact">
+        <div>
+          <h3>¿Tenés una maqueta para imprimir?</h3>
+          <p>Enviame el archivo del modelo, la escala requerida y la fecha de entrega para revisarlo.</p>
+        </div>
+        <a class="btn btn-primary" href="/formulario.html">Consultar una maqueta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
   </section>
 </Base>
