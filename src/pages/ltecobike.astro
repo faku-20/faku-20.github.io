@@ -35,7 +35,7 @@ const projectSchema = {
   </section>
   <CaseFacts
     context="Sistema interno para coordinar la operación de una empresa familiar de motos eléctricas."
-    contribution="Desarrollo, despliegue y mantenimiento del sistema, la base de datos y los servicios."
+    contribution="Flujo de venta y postventa, corrección de errores de datos, despliegue y mantenimiento del sistema."
     stack="PHP, MariaDB, Docker, Rocky Linux, Apache y Cloudflare."
     evidence="Paneles de operación, video de demostración y documentación técnica pública."
   />
@@ -68,6 +68,34 @@ const projectSchema = {
         <p>
           Separación del panel y catálogo público; uso de MariaDB para datos
           operativos y contenedores para desplegar servicios.
+        </p>
+      </article>
+    </div>
+    <div class="section-heading section-sub">
+      <span class="kicker">Resultados</span>
+      <h2>Qué cambió con mi trabajo</h2>
+    </div>
+    <div class="evidence-grid">
+      <article class="proof-card">
+        <h3>De la venta a la postventa</h3>
+        <p>
+          Cada venta genera su comprobante, el mensaje para el cliente y el
+          seguimiento de la garantía y los services de la moto.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>4 errores críticos corregidos</h3>
+        <p>
+          Una auditoría del módulo de ventas encontró fallas de integridad:
+          tipos de datos, tablas de configuración y vehículos vendidos que
+          volvían a publicarse.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>Operación e integraciones</h3>
+        <p>
+          Servidor Rocky Linux propio con Docker, Cloudflare Tunnel y publicación
+          automática del catálogo, más avisos por WhatsApp Cloud API.
         </p>
       </article>
     </div>

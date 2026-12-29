@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+import CaseFacts from "../components/CaseFacts.astro";
+const repository = "https://github.com/faku-20/SGLAB";
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "SGLAB",
+  description:
+    "Sistema académico de inventario y diagnóstico de las PC de un laboratorio, con recolector para Windows y Linux.",
+  codeRepository: repository,
+  author: { "@type": "Person", name: "Facundo Pérez" },
+};
+---
+
+<Base
+  title="SGLAB, inventario de laboratorios | Facundo Pérez"
+  description="Caso técnico de SGLAB: recolector para Windows y Linux, envío por SSH, ingesta en MariaDB y aplicación web con roles y doble factor."
+  page="sglab"
+  image="/imagenes/sglab-resumen.webp"
+  schema={projectSchema}
+>
+  <section class="page-hero page-hero--evidence">
+    <div class="page-hero-text">
+      <span class="kicker">Proyecto académico · Inventario y soporte</span>
+      <h1>SGLAB</h1>
+      <p>
+        Releva el hardware y el estado de cada PC de un laboratorio, lo envía a
+        un servidor y lo muestra en una aplicación web con historial por equipo.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href={repository}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Ver repositorio
+        </a>
+      </div>
+    </div>
+    <figure class="page-hero-evidence">
+      <img
+        src="/imagenes/sglab-resumen.webp"
+        alt="Resumen de SGLAB con cantidad de laboratorios, equipos y últimos diagnósticos"
+        width="1400"
+        height="788"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>Resumen del inventario · Datos de ejemplo</figcaption>
+    </figure>
+  </section>
+
+  <CaseFacts
+    context="Proyecto del segundo semestre de la Tecnicatura en Redes y Software."
+    contribution="Recolector para Windows y Linux, recepción por SSH, base de datos y aplicación web."
+    stack="Python, Bash, PowerShell, PHP, MariaDB, Docker, systemd y Apache."
+    evidence="Repositorio público con código, documentación y pruebas."
+  />
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="kicker">Cómo funciona</span>
+      <h2>De cada PC al inventario</h2>
+    </div>
+    <div class="architecture-box">
+      <div class="arch-node arch-node-main">
+        <span>PC Windows o Linux</span>
+        <small>Un script de Python lee sistema, CPU, memoria, discos y red</small>
+      </div>
+      <div class="arch-flow">↓</div>
+      <div class="arch-node">
+        <span>Envío por SSH</span>
+        <small>Clave propia por equipo y reintento de pendientes</small>
+      </div>
+      <div class="arch-flow">↓</div>
+      <div class="arch-node">
+        <span>Ingesta en Bash</span>
+        <small>Valida, identifica la PC y descarta duplicados</small>
+      </div>
+      <div class="arch-flow">↓</div>
+      <div class="arch-node">
+        <span>MariaDB y aplicación web</span>
+        <small>Historial de diagnósticos por equipo y laboratorio</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="kicker">Decisiones técnicas</span>
+      <h2>Seguridad y operación</h2>
+    </div>
+    <div class="evidence-grid">
+      <article class="proof-card">
+        <h3>Permisos separados</h3>
+        <p>
+          La web y la ingesta usan cuentas de base de datos distintas, cada una
+          con los permisos que necesita.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>Acceso por rol</h3>
+        <p>
+          Asistentes, docentes y estudiantes ven solo lo que les corresponde. La
+          administración exige doble factor.
+        </p>
+      </article>
+      <article class="proof-card">
+        <h3>HTTPS en la red local</h3>
+        <p>
+          Una autoridad certificadora propia permite entrar sin advertencias
+          desde las PC del laboratorio.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section project-showcase">
+    <div class="section-heading">
+      <span class="kicker">Captura</span>
+      <h2>Estado de un laboratorio</h2>
+    </div>
+    <figure class="steam-prototype-media">
+      <img
+        src="/imagenes/sglab-laboratorio.webp"
+        alt="Listado de un laboratorio con cuatro PC, su estado administrativo y su último diagnóstico"
+        width="1400"
+        height="788"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Equipos de un laboratorio · Datos de ejemplo</figcaption>
+    </figure>
+    <p class="evidence-note">
+      En desarrollo: falta probar la instalación completa en las PC Windows del
+      instituto y sumar importaciones masivas, gráficos y exportaciones.
+    </p>
+  </section>
+
+  <section class="case-contact-cta">
+    <div>
+      <span class="v3-eyebrow">Contacto</span>
+      <h2>¿Necesitás ordenar y diagnosticar equipos?</h2>
+      <p>Conversemos sobre inventario, soporte y automatización.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/formulario.html">
+        Contactarme <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a class="btn btn-secondary" href="/proyectos.html">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a
+        proyectos
+      </a>
+    </div>
+  </section>
+</Base>

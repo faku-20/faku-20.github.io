@@ -1,47 +1,29 @@
-# Portfolio V3 — Facundo Pérez
+# Portfolio de Facundo Pérez
 
-Migración inicial a Astro 5 + TypeScript + CSS personalizado. Sitio estático para GitHub Pages, sin React, backend ni base de datos.
+Sitio estático hecho con Astro 5, TypeScript y CSS propio. Publicado en https://faku-20.github.io.
 
-## Inicio local
+## Uso local
 
-Requiere Node.js 22.12 o superior, npm y Python 3 (solo para la validación de enlaces).
-
-```sh
-npm install
-npm run dev
-```
-
-Abrir la URL local que informe Astro (normalmente http://localhost:4321). Para verificar antes de publicar:
+Requiere Node.js 22.12 o superior y Python 3 (para la validación de enlaces).
 
 ```sh
-npm test
-npm run preview
+npm ci
+npm run dev      # servidor de desarrollo
+npm test         # tipos, build y validación de enlaces, ids y metadatos
+npm run preview  # ver el resultado del build
 ```
 
-No se incluye lockfile porque el entorno de preparación no tuvo acceso al registro npm. Generar y versionar `package-lock.json` con `npm install` en la primera ejecución; después cambiar CI de `npm install` a `npm ci`.
+## Estructura
 
-## Alcance y procedencia
+- `src/pages/`: una página por archivo; se publican como `nombre.html`.
+- `src/data/`: datos personales, navegación y lista de proyectos. El inicio muestra los tres primeros.
+- `src/components/` y `src/layouts/`: piezas compartidas, metadatos, cabecera y pie.
+- `src/styles/case-studies.css`: base y páginas de casos. `src/styles/global.css`: diseño general.
+- `src/scripts/site.ts`: menú, filtro de proyectos, galería y formulario (Formspree).
+- `public/`: imágenes, videos, CV, `robots.txt` y `sitemap.xml`.
 
-Base: referencia `origin/main` (`3c9773b`) incluida en el ZIP entregado, posterior a su HEAD local (`ef571bc`). Se preservan los 12 documentos HTML (las rutas se generan con `build.format: 'file'`), sus imágenes, videos, CV, SEO y contenidos técnicos. El listado y el inicio usan los componentes y datos tipados de `src/components` y `src/data`; los casos técnicos conservan su markup y CSS específicos migrados a plantillas Astro. Se prioriza evidencia real, incluida la captura de Proxmox. Se actualiza la disponibilidad laboral y el fin de clases sin afirmar titulación expedida.
+Al agregar una página, sumarla también a `public/sitemap.xml` y a `src/data/profile.ts`.
 
-- `src/layouts/Base.astro`: layout, navegación, metadatos y footer comunes.
-- `src/pages/`: rutas y casos técnicos.
-- `src/styles/global.css`: diseño V3; `legacy.css`: estilos de casos anteriores, conservados para evitar pérdidas.
-- `src/scripts/site.ts`: menú accesible, tira de tecnologías pausables y envío progresivo de formulario.
-- `public/`: recursos públicos y archivos originales.
+## Publicación
 
-## Publicación (no automática)
-
-1. Crear una rama independiente `feature/portfolio-v3` en el repositorio existente, respaldando `main`.
-2. Integrar estos archivos en la rama y eliminar los HTML, JS y CSS antiguos de la raíz solo después de revisar el diff. Eliminar el workflow de validación V2 si apunta a archivos retirados. No borrar `.git`.
-3. Ejecutar `npm test`, revisar el sitio local en móvil y escritorio, confirmar enlaces y CV.
-4. Revisar el endpoint existente de Formspree y confirmar recepción de un envío real.
-5. Tras aprobar la rama y fusionarla, configurar Settings → Pages → Source → GitHub Actions y ejecutar manualmente el workflow Portfolio V3 desde `main`. No se ejecuta despliegue automático en push ni PR.
-
-## Pendientes de aprobación y validación
-
-- No se ejecutó `astro check` ni `astro build`: npm no pudo resolver el registro en el entorno de preparación. No hay certificación de render visual ni del despliegue.
-- No se envió un mensaje real a Formspree. Un HTTP 2xx confirma aceptación del servicio, no entrega a la bandeja.
-- Revisar qué PDF de CV corresponde a la versión vigente (se conserva el enlace de la base original).
-- Traducción inglesa, modo claro, casos nuevos (S.I.G.T.O. 2.0, eGuita y ERP white-label) y limpieza completa de CSS heredado quedan fuera de esta primera iteración. No se presentan funcionalidades no documentadas como terminadas.
-- Se mantienen las dependencias externas de fuente e iconos originales; se puede valorar alojarlas localmente.
+Cada push a `main` ejecuta `npm test` en GitHub Actions y, si pasa, publica el sitio.

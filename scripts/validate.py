@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import sys
 root=Path(__file__).resolve().parents[1]/'dist'
-expected={'index','proyectos','homelab','ltecobike','sigto','steam','sobre-mi','conocimientos','estudios','intereses','formulario'}
+expected={'index','proyectos','homelab','sglab','ltecobike','sigto','steam','sobre-mi','conocimientos','estudios','intereses','formulario'}
 errors=[]
 class Page(HTMLParser):
     def __init__(self):
@@ -25,7 +25,7 @@ files=list(root.glob('*.html'))
 for name in sorted(expected-{f.stem for f in files}): errors.append(f'Missing {name}.html')
 parsed={}
 for file in files:
-    p=Page();p.feed(file.read_text());parsed[file.resolve()]=p
+    p=Page();p.feed(file.read_text(encoding='utf-8'));parsed[file.resolve()]=p
     if p.h1!=1 or not {'title','description','canonical'}<=p.meta or not {'main-content','siteNav'}<=p.ids: errors.append(f'{file}: document structure invalid')
 for file,p in parsed.items():
     for ref in p.refs:

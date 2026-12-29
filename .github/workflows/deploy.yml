@@ -21,6 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Set up Python for the link check
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
       - name: Build and validate Astro
         uses: withastro/action@v6
         with:

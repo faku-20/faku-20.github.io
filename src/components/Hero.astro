@@ -32,6 +32,9 @@ import { profile } from "../data/profile";
       <a href="#proyectos" class="v3-btn secondary">
         Ver proyectos <span aria-hidden="true">↘</span>
       </a>
+      <a href={profile.cv} class="v3-btn secondary" download>
+        Descargar CV <i class="fa-solid fa-download" aria-hidden="true"></i>
+      </a>
     </div>
     <div class="v3-socials">
       <a
@@ -61,9 +64,6 @@ import { profile } from "../data/profile";
         <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Disponible para
         oportunidades junior
       </span>
-      <a class="v3-cv-link" href={profile.cv} download>
-        <i class="fa-solid fa-download" aria-hidden="true"></i> CV en PDF
-      </a>
     </div>
   </div>
   <div class="v3-portrait-stage">

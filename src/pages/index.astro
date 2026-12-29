@@ -31,14 +31,13 @@ const skills = [
   description="Portfolio profesional de Facundo Pérez en Montevideo. Infraestructura IT, redes, virtualización y desarrollo de sistemas con proyectos documentados."
   page="index"
   home
-  image="/imagenes/facundo-profile-balanced.webp"
 >
   <Hero />
   <TechStrip />
   <section class="v3-section" id="proyectos" aria-labelledby="projects-title">
     <div class="v3-section-head">
       <div>
-        <span class="v3-eyebrow">02 · Evidencia práctica</span>
+        <span class="v3-eyebrow">Evidencia práctica</span>
         <h2 id="projects-title">
           Proyectos destacados<span>.</span>
         </h2>
@@ -49,7 +48,7 @@ const skills = [
       </a>
     </div>
     <div class="v3-project-grid">
-      {projects.map((project) => (
+      {projects.slice(0, 3).map((project) => (
         <ProjectCard project={project} />
       ))}
     </div>
@@ -57,7 +56,7 @@ const skills = [
   <section class="v3-section" id="habilidades" aria-labelledby="skills-title">
     <div class="v3-section-head">
       <div>
-        <span class="v3-eyebrow">03 · Habilidades</span>
+        <span class="v3-eyebrow">Habilidades</span>
         <h2 id="skills-title">
           De la aplicación al servidor<span>.</span>
         </h2>
@@ -85,7 +84,7 @@ const skills = [
   <section class="v3-section" aria-labelledby="about-title">
     <div class="v3-section-head">
       <div>
-        <span class="v3-eyebrow">04 · Trayectoria</span>
+        <span class="v3-eyebrow">Trayectoria</span>
         <h2 id="about-title">
           Formación y experiencia<span>.</span>
         </h2>
@@ -122,9 +121,9 @@ const skills = [
   </section>
   <section class="v3-cta" aria-labelledby="contact-title">
     <div>
-      <span class="v3-eyebrow">05 · Disponibilidad</span>
+      <span class="v3-eyebrow">Disponibilidad</span>
       <h2 id="contact-title">
-        ¿Buscás un perfil junior?<span>.</span>
+        ¿Buscás un perfil junior?
       </h2>
       <p>
         Estoy en Montevideo y disponible para oportunidades en infraestructura

@@ -11,7 +11,7 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "validate": "python3 scripts/validate.py",
+    "validate": "python scripts/validate.py",
     "test": "npm run check && npm run build && npm run validate"
   },
   "dependencies": {

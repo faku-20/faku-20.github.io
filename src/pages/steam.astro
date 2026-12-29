@@ -8,7 +8,7 @@ const projectSchema = {
   description:
     "Prototipo académico de riego remoto para el curado de ladrillos ecológicos con ESP32, sensores y aplicación web.",
   url: "https://faku-20.github.io/steam.html",
-  image: "https://faku-20.github.io/imagenes/sistema-riego.webp",
+  image: "https://faku-20.github.io/imagenes/steam-circuito.webp",
   creator: { "@type": "Person", name: "Facundo Pérez" },
 };
 ---
@@ -16,10 +16,10 @@ const projectSchema = {
 <Base
   title={"Proyecto STEAM — Riego con ESP32 | Facundo Pérez"}
   description={
-    "Prototipo académico de riego para el curado de ladrillos ecológicos: ESP32, sensor de humedad, relé, panel web y simulador."
+    "Prototipo académico de riego para el curado de ladrillos ecológicos: ESP32, sensor de humedad, relé, contactor, bomba y panel web."
   }
   page="steam"
-  image={"/imagenes/sistema-riego.webp"}
+  image={"/imagenes/steam-circuito.webp"}
   schema={projectSchema}
 >
   <section class="page-hero">
@@ -43,43 +43,38 @@ const projectSchema = {
         </a>
         <a
           class="btn btn-secondary"
-          href="https://github.com/faku-20/sistema-de-riego"
+          href="https://github.com/faku-20/proyecto-steam/blob/HEAD/documentacion/avance3.md"
           rel="noopener noreferrer"
           target="_blank"
         >
-          Panel y simulador
+          Informe de octubre
         </a>
       </div>
     </div>
   </section>
   <CaseFacts
     context="Prototipo académico para explorar riego controlado durante el curado de ladrillos ecológicos."
-    contribution="Diseño y pruebas del control con ESP32, sensores y panel web; la potencia sigue en validación."
-    stack="ESP32, sensores de humedad, relé, HTML/CSS/JS y simulador Node.js."
-    evidence="Montaje físico, repositorios, diagramas y panel de simulación."
+    contribution="Diseño y pruebas del control con ESP32, sensores, panel web y activación de la bomba."
+    stack="ESP32, sensor de humedad, relé, contactor, bomba de 220 V y HTML/CSS/JS."
+    evidence="Fotos del montaje, video de la bomba, informes y código."
   />
   <figure class="steam-prototype-media">
     <img
-      src="/imagenes/sistema-riego.webp"
-      alt="Prototipo de riego remoto para el curado de ladrillos ecológicos, con caja de control, sensor de humedad, bandeja de curado y depósito de agua"
-      width="1448"
-      height="1086"
+      src="/imagenes/steam-circuito.webp"
+      alt="ESP32 sobre su placa de expansión, conectada a un relé y a una protoboard con LEDs y pulsadores"
+      width="1200"
+      height="900"
       fetchpriority="high"
       decoding="async"
     />
     <figcaption>
-      Montaje del prototipo de riego remoto para el curado de ladrillos
-      ecológicos.
+      Circuito de control en octubre de 2026: ESP32, relé, LEDs y pulsadores.
     </figcaption>
   </figure>
   <section class="section">
     <div class="section-heading">
       <span class="kicker">Alcance actual</span>
       <h2>Qué funciona y qué está pendiente</h2>
-      <p>
-        El prototipo físico y el simulador Node.js son entornos de prueba
-        diferentes.
-      </p>
     </div>
     <div class="evidence-grid">
       <article class="proof-card">
@@ -90,21 +85,22 @@ const projectSchema = {
       <article class="proof-card">
         <span class="status-chip">Prototipo electrónico</span>
         <h3>Sensor y controles</h3>
-        <p>Sensor capacitivo de humedad, relé, LEDs, botones y LCD.</p>
+        <p>Sensor capacitivo de humedad, relé, LEDs y pulsadores.</p>
       </article>
       <article class="proof-card">
-        <span class="status-chip">Simulación independiente</span>
-        <h3>Panel y API Node.js</h3>
+        <span class="status-chip">Probado en octubre de 2026</span>
+        <h3>Bomba de 220 V</h3>
         <p>
-          Órdenes temporizadas y dispositivo virtual; no acciona una bomba real.
+          La ESP32 enciende y apaga la bomba real mediante el relé y el
+          contactor.
         </p>
       </article>
       <article class="proof-card">
         <span class="status-chip status-chip-muted">Pendiente</span>
-        <h3>Bomba y etapa de potencia</h3>
+        <h3>Montaje seguro</h3>
         <p>
-          Integración hidráulica y validación de protecciones antes de cualquier
-          instalación real.
+          Protecciones eléctricas, revisión de una persona calificada, caja y
+          pruebas de riego con agua.
         </p>
       </article>
     </div>
@@ -121,12 +117,12 @@ const projectSchema = {
       <div class="arch-flow">↙   ↓   ↘</div>
       <div class="arch-branches">
         <div class="arch-node">Sensor de humedad</div>
-        <div class="arch-node">LEDs / LCD / botones</div>
-        <div class="arch-node">Relé → zumbador de prueba</div>
+        <div class="arch-node">LEDs / pulsadores</div>
+        <div class="arch-node">Relé → contactor → bomba</div>
       </div>
       <p class="arch-note">
-        Bomba y contactor: integración futura, no incluidos en la demostración
-        funcional actual.
+        La bomba funcionó en pruebas de banco; falta completar las protecciones
+        eléctricas antes de una instalación real.
       </p>
     </div>
   </section>
@@ -150,18 +146,15 @@ const projectSchema = {
         </a>
       </article>
       <article class="proof-card">
-        <h3>Panel de simulación</h3>
-        <p>
-          API local y ESP32 virtual para ensayar órdenes sin hardware de
-          potencia.
-        </p>
+        <h3>Primera prueba de la bomba</h3>
+        <p>Video e informe de la prueba con 220 V del 14 de octubre de 2026.</p>
         <a
           class="text-link"
-          href="https://github.com/faku-20/sistema-de-riego/tree/main/panel-local"
+          href="https://github.com/faku-20/proyecto-steam/blob/HEAD/documentacion/avance3.md"
           rel="noopener noreferrer"
           target="_blank"
         >
-          Ver simulador{" "}
+          Ver informe{" "}
           <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
         </a>
       </article>

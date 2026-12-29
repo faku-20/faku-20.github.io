@@ -9,7 +9,7 @@ export const profile = {
 } as const;
 export const navigation = [
   { href: '/', label: 'Inicio', pages: ['index'] },
-  { href: '/proyectos.html', label: 'Proyectos', pages: ['proyectos','ltecobike','ltecobike-web','sigto','steam','automotora'] },
+  { href: '/proyectos.html', label: 'Proyectos', pages: ['proyectos','ltecobike','ltecobike-web','sglab','sigto','steam','automotora'] },
   { href: '/homelab.html', label: 'Homelab', pages: ['homelab'] },
   { href: '/sobre-mi.html', label: 'Sobre mí', pages: ['sobre-mi','conocimientos','estudios','intereses'] },
   { href: '/formulario.html', label: 'Contacto', pages: ['formulario'] },
