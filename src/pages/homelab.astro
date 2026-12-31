@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import CaseFacts from "../components/CaseFacts.astro";
+import Homelab3D from "../components/Homelab3D.astro";
 const projectSchema = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
@@ -45,17 +46,18 @@ const projectSchema = {
         </a>
       </div>
     </div>
-    <figure class="page-hero-evidence">
-      <img
-        src="/imagenes/homelab/homelab-proxmox-datacenter.webp"
-        alt="Captura real del estado de un datacenter Proxmox VE en el homelab"
-        width="665"
-        height="473"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <figcaption>Captura real · Proxmox VE</figcaption>
-    </figure>
+    <Homelab3D>
+      <figure class="page-hero-evidence">
+        <img
+          src="/imagenes/homelab/homelab-proxmox-datacenter.webp"
+          alt="Captura real del estado de un datacenter Proxmox VE en el homelab"
+          width="665"
+          height="473"
+          decoding="async"
+        />
+        <figcaption>Captura real · Proxmox VE</figcaption>
+      </figure>
+    </Homelab3D>
   </section>
   <CaseFacts
     context="Laboratorio personal de aprendizaje para virtualización, servicios Linux, redes y diagnóstico."

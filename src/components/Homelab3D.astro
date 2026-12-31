@@ -1,0 +1,47 @@
+---
+import { labNodes } from "../data/homelab";
+const initial = labNodes.find((node) => node.id === "proxmox")!;
+---
+
+<div class="lab3d-frame" data-lab3d>
+  <div class="lab3d">
+    <div class="lab3d-stage" data-lab3d-stage role="group" aria-label="Componentes del homelab">
+      <canvas aria-hidden="true"></canvas>
+      {labNodes.map((node) => (
+        <button type="button" class="lab3d-label" data-lab3d-node={node.id} aria-pressed="false">
+          {node.label}
+        </button>
+      ))}
+    </div>
+    <div class="lab3d-info" aria-live="polite">
+      <strong data-lab3d-title>{initial.title}</strong>
+      <p data-lab3d-text>{initial.text}</p>
+    </div>
+    <div class="lab3d-foot">
+      <span>Diagrama conceptual · Arrastrá para girar y tocá un bloque</span>
+      <button type="button" class="lab3d-pause" data-lab3d-pause aria-pressed="false">
+        Pausar animación
+      </button>
+    </div>
+  </div>
+  <div class="lab3d-fallback">
+    <slot />
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-lab3d]");
+  if (root) {
+    // On demand, so the page text never waits for three.js.
+    import("../scripts/homelab3d")
+      .then(({ mountHomelab }) => {
+        mountHomelab(root);
+        root.dataset.state = "ready";
+      })
+      .catch((error) => {
+        // No WebGL or failed download: the fallback is shown.
+        root.dataset.state = "failed";
+        console.warn("Homelab 3D no disponible", error);
+      });
+  }
+</script>

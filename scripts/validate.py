@@ -35,6 +35,7 @@ for file,p in parsed.items():
         dest=(root/path.lstrip('/') if path.startswith('/') else file.parent/path if path else file).resolve()
         if dest.is_dir():dest=dest/'index.html'
         if not dest.is_file():errors.append(f'{file.name}: missing local reference {ref}')
+        elif dest.suffix=='.js' and dest.stat().st_size>100_000:errors.append(f'{file.name}: heavy script on first load {ref}')
         elif u.fragment and dest in parsed and unquote(u.fragment) not in parsed[dest].ids:errors.append(f'{file.name}: missing anchor {ref}')
 if errors: print('\n'.join(errors));sys.exit(1)
 print(f'OK: {len(files)} HTML pages, metadata, ids, local assets and anchors.')
